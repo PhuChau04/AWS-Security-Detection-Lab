@@ -1,9 +1,9 @@
 <h1>From Network to Cloud: AWS Security Detection Lab</h1>
  
- [View the Full Lab Walkthrough](LAB-Walkthrough/LAB-WALKTHROUGH.md)
+ [View the Full Lab Walkthrough](LAB-Walkthrough/LAB-WALKTHROUGH.md) · [Detection Script](detect_public.py)
 
 <h2>Description</h2>
-Built a simulated AWS environment using LocalStack and Docker to demonstrate cloud security concepts through hands-on testing. The project explores S3 and IAM misconfigurations, remote exploitation from Kali Linux, and the development of a Python/Boto3 detection script to identify publicly exposed S3 buckets.
+Built a simulated AWS environment using LocalStack and Docker for my "From Network to Cloud" project in my Cyber Attack and Defend II course (UTSA, Spring 2026). I intentionally introduced S3 and IAM misconfigurations, attacked them from Kali Linux across the lab network, and developed a Python/Boto3 detection script that identifies publicly exposed S3 buckets, validated with before-and-after tests.
 <br />
 
 <h2>Languages and Utilities Used</h2>
@@ -18,7 +18,7 @@ Built a simulated AWS environment using LocalStack and Docker to demonstrate clo
 
 - <b>Ubuntu Server</b>
 - <b>Kali Linux</b>
-- <b>VMware Workstation</b>
+- <b>VMware ESXi (vCenter)</b>
 
 <h2>Key Skills Demonstrated</h2>
 
@@ -48,5 +48,7 @@ After verifying that the LocalStack container was running successfully, I config
 Finally, I created an IAM user and attached a ReadOnlyAccess policy to verify IAM functionality. This established the working cloud environment that would later be intentionally misconfigured and tested from Kali Linux.
 
 <h2>Milestone 2 — Exploiting and Detecting S3 & IAM Misconfigurations</h2>
-The second milestone focused on intentionally introducing security weaknesses into the simulated AWS environment and testing whether they could be exploited and detected. I configured an exposed S3 bucket and an over-permissioned IAM user, tested the weaknesses remotely from Kali Linux, and developed a Python detection script to identify publicly accessible S3 buckets.
+The second milestone focused on intentionally introducing security weaknesses into the simulated AWS environment and testing whether they could be exploited and detected. I filled a bucket with sensitive-looking files (`customer_data.csv`, `backup_creds.txt`) and created a "read-only" IAM user that actually had `AmazonS3FullAccess` and `IAMFullAccess`. From Kali Linux, I listed and downloaded the bucket's data over the network and used the read-only user's profile to create a new bucket. Then I wrote [`detect_public.py`](detect_public.py), which flags any bucket whose ACL grants access to everyone, and confirmed it flags public buckets and stays quiet once they are fixed.
+
+<b>Note:</b> LocalStack does not enforce IAM policies by default, so the Kali tests show what these misconfigurations would allow in real AWS rather than AWS enforcing them. The [full walkthrough](LAB-Walkthrough/LAB-WALKTHROUGH.md) covers this, how to fix each issue, and what I learned.
 
